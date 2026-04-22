@@ -1,0 +1,60 @@
+# Repository commands for Experiment 5
+
+## 1) Open your existing repository in VS Code
+Copy this whole project content into your repository, or copy only:
+- `src/train_diabetes_dvc.py`
+- `requirements.txt`
+- `.gitignore`
+
+## 2) Install packages
+```bash
+pip install -r requirements.txt
+```
+
+## 3) Run the training file
+```bash
+python src/train_diabetes_dvc.py
+```
+
+This creates:
+- `data/diabetes.csv`
+- `models/diabetes_model.pkl`
+
+## 4) Initialize DVC
+```bash
+dvc init
+git add .dvc .dvcignore
+git commit -m "Initialize DVC"
+```
+
+## 5) Track dataset and model with DVC
+```bash
+dvc add data/diabetes.csv
+dvc add models/diabetes_model.pkl
+```
+
+## 6) Add to Git and push to repository
+```bash
+git add src/train_diabetes_dvc.py requirements.txt .gitignore data/diabetes.csv.dvc models/diabetes_model.pkl.dvc
+git commit -m "Experiment 5: Add DVC tracking for diabetes dataset and model"
+git push origin main
+```
+
+## 7) Optional local DVC remote
+### Windows
+```bash
+mkdir %TEMP%\dvcstore
+dvc remote add -d myremote %TEMP%\dvcstore
+git add .dvc/config
+git commit -m "Configure DVC remote"
+dvc push
+```
+
+### Mac / Linux
+```bash
+mkdir -p /tmp/dvcstore
+dvc remote add -d myremote /tmp/dvcstore
+git add .dvc/config
+git commit -m "Configure DVC remote"
+dvc push
+```
